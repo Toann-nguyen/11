@@ -5,19 +5,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Project 11 | Coming Soon</title>
     <style>
+      :root {
+        --bg-color: #f9fafb;
+        --text-color: #1f2937;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg-color: #111827;
+          --text-color: #f9fafb;
+        }
+      }
       body {
         font-family: system-ui, sans-serif;
-        background: #f9fafb;
-        color: #1f2937;
+        background-color: var(--bg-color);
+        color: var(--text-color);
         display: grid;
         place-content: center;
         height: 100vh;
         margin: 0;
         text-align: center;
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease;
+      }
+      h1 {
+        font-size: clamp(1.5rem, 8vw, 3rem);
+        margin-bottom: 0.5rem;
+      }
+      p {
+        font-size: clamp(1rem, 4vw, 1.25rem);
+        opacity: 0.9;
       }
       .logo {
         font-size: 4rem;
-        animation: float 3s ease-in-out infinite;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .logo {
+          animation: float 3s ease-in-out infinite;
+        }
       }
       @keyframes float {
         50% {
